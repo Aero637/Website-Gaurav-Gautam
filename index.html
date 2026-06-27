@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaurav Gautam | Portfolio</title>
+    <style>
+        /* Deep Manifesting Shifting Gradient Background */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #020617, #1e1b4b, #4c1d95, #0369a1, #020617);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            padding: 25px 20px;
+            color: #ffffff;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism Container Card */
+        .portfolio-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 680px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Window controls simulation from image reference */
+        .window-decorations {
+            position: absolute;
+            top: 22px;
+            right: 25px;
+            display: flex;
+            gap: 8px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        .dot.red { background-color: #ef4444; }
+        .dot.yellow { background-color: #f59e0b; }
+        .dot.green { background-color: #10b981; }
+
+        /* Header Styles */
+        .header h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #38bdf8, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .university-tag {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(56, 189, 248, 0.3);
+            padding-bottom: 4px;
+        }
+
+        /* Biography Paragraph */
+        .bio {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        /* Skills Section */
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #38bdf8;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        /* Interactive Skill Badges */
+        .skill-badge {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+        .skill-badge:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
+        }
+
+        .skill-badge.active {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            border-color: transparent;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        /* Interactive Action Button */
+        .action-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 25px;
+        }
+
+        .action-btn:hover {
+            background: #ffffff;
+            color: #1e1b4b;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        /* Interactive Alert Box hidden by default */
+        #status-message {
+            margin-bottom: 25px;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        /* Divider */
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.15), rgba(255,255,255,0));
+            margin-bottom: 25px;
+        }
+
+        /* Credentials and Contacts Footnote Layout */
+        .credentials-footer {
+            font-size: 0.92rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 15px 20px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .credentials-footer a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            border-bottom: 1px dashed rgba(56, 189, 248, 0.4);
+        }
+
+        .credentials-footer a:hover {
+            color: #a78bfa;
+            border-bottom-color: #a78bfa;
+        }
+
+        .contact-group {
+            margin-top: 5px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: #cbd5e1;
+        }
+
+        .contact-item span {
+            color: #64748b;
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portfolio-card">
+        <div class="window-decorations">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+        </div>
+
+        <div class="header">
+            <h1>Gaurav Gautam</h1>
+            <div class="university-tag">Computer Science Engineering | VIT Bhopal University</div>
+        </div>
+
+        <div class="bio">
+            An ambitious developer who splits time between crafting modern, high-performance logic arrays and optimizing aerodynamic focus on two wheels. Whether structuring backend logic pipelines or mapping out challenging endurance trails, pushing performance limits is the primary focus.
+        </div>
+
+        <div class="section-title">Core Tracks & Focus Areas</div>
+        <div class="skills-container">
+            <div class="skill-badge" data-desc="Proficient in Python, JavaScript/Node.js, and Java environments.">Techstack Development</div>
+            <div class="skill-badge" data-desc="Endurance structural building, pacing, and strategic distance mapping.">Cycling</div>
+            <div class="skill-badge" data-desc="Keen focus on mechanical tuning, performance control, and high-speed reflexes.">Biker Enthusiast</div>
+            <div class="skill-badge" data-desc="Building system architectures, structural optimization, and data modeling.">Computer Engineering</div>
+            <div class="skill-badge" data-desc="Creating reactive, elegant layouts using fluid front-end structures.">UI/UX Layouts</div>
+            <div class="skill-badge" data-desc="Applying algorithmic problem solving to tackle structural bottlenecks.">Competitive Coding</div>
+        </div>
+
+        <button class="action-btn" onclick="triggerManifestation()">Initialize Core Interface</button>
+        
+        <div id="status-message"></div>
+
+        <hr>
+
+        <div class="credentials-footer">
+            <div>These are my projects on my GitHub repo: <a href="https://github.com/GauravGautam20" target="_blank">github.com/GauravGautam20</a></div>
+            <div class="contact-group">
+                <div class="contact-item"><span>Contact No:</span> +91 654321789</div>
+                <div class="contact-item"><span>Email:</span> <a href="mailto:gaurav.24bce11319@vitbhopal.ac.in">gaurav.24bce11319@vitbhopal.ac.in</a></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interactive Badge Descriptions 
+        const badges = document.querySelectorAll('.skill-badge');
+        const messageBox = document.getElementById('status-message');
+
+        badges.forEach(badge => {
+            badge.addEventListener('click', () => {
+                // Remove active status from others
+                badges.forEach(b => b.classList.remove('active'));
+                
+                // Add active status to clicked badge
+                badge.classList.add('active');
+                
+                // Show custom descriptive text dynamically
+                messageBox.style.display = 'block';
+                messageBox.style.background = 'rgba(56, 189, 248, 0.12)';
+                messageBox.style.borderColor = 'rgba(56, 189, 248, 0.4)';
+                messageBox.style.color = '#e0f2fe';
+                messageBox.innerText = badge.getAttribute('data-desc');
+            });
+        });
+
+        // Main action trigger
+        function triggerManifestation() {
+            messageBox.style.display = 'block';
+            messageBox.style.background = 'rgba(16, 185, 129, 0.15)';
+            messageBox.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+            messageBox.style.color = '#ecfdf5';
+            messageBox.innerText = "System parameters deployed. Engineering profile fully initialized.";
+        }
+    </script>
+</body>
+</html>
